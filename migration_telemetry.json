@@ -1,0 +1,1315 @@
+{
+  "schema_version": 1,
+  "project": "zen-mcp",
+  "legacy_lang": "python",
+  "source_path": "/home/youn/git/zen-mcp",
+  "workspace": "/home/youn/rust_migrations/zen-mcp",
+  "created_at": "2026-12-23T02:47:19+00:00",
+  "updated_at": "2026-12-23T21:22:08+00:00",
+  "buckets": {
+    "discovery": {
+      "started_at": null,
+      "ended_at": "2026-12-23T02:49:41+00:00",
+      "seconds": 142.4
+    },
+    "blueprint": {
+      "started_at": null,
+      "ended_at": "2026-12-23T02:51:48+00:00",
+      "seconds": 57.5
+    },
+    "rewrite": {
+      "started_at": null,
+      "ended_at": "2026-12-23T04:55:40+00:00",
+      "seconds": 7432.7
+    },
+    "test_heal": {
+      "started_at": null,
+      "ended_at": "2026-12-23T05:18:42+00:00",
+      "seconds": 1382.5
+    },
+    "parity": {
+      "started_at": null,
+      "ended_at": "2026-12-23T05:18:42+00:00",
+      "seconds": 1.0
+    },
+    "pgo_bench": {
+      "started_at": null,
+      "ended_at": "2026-12-23T05:57:57+00:00",
+      "seconds": 2354.5
+    }
+  },
+  "scan": {
+    "before": {
+      "path": "/home/youn/git/zen-mcp",
+      "lang": "python",
+      "extensions": [
+        ".py"
+      ],
+      "file_count": 2,
+      "total_lines": 512,
+      "code_loc": 449,
+      "comment_lines": 4,
+      "comment_density_pct": 0.9,
+      "max_file_loc": 267,
+      "max_file_loc_compliant": true,
+      "files_over_400_loc": [],
+      "max_nesting_depth": 18,
+      "avg_function_length": 27.2,
+      "hazard_count": 12,
+      "hazards": [
+        {
+          "line": 24,
+          "kind": "manual thread synchronisation",
+          "text": "_lock = threading.Condition()",
+          "path": "/home/youn/git/zen-mcp/broker.py"
+        },
+        {
+          "line": 88,
+          "kind": "module-level mutable state via global",
+          "text": "global _last_bridge_seen, _last_bridge_client",
+          "path": "/home/youn/git/zen-mcp/broker.py"
+        },
+        {
+          "line": 138,
+          "kind": "broad exception catch",
+          "text": "except Exception as exc:",
+          "path": "/home/youn/git/zen-mcp/broker.py"
+        },
+        {
+          "line": 163,
+          "kind": "manual thread synchronisation",
+          "text": "\"event\": threading.Event(),",
+          "path": "/home/youn/git/zen-mcp/broker.py"
+        },
+        {
+          "line": 171,
+          "kind": "blocking wait",
+          "text": "if not rec[\"event\"].wait(timeout):",
+          "path": "/home/youn/git/zen-mcp/broker.py"
+        },
+        {
+          "line": 206,
+          "kind": "broad exception catch",
+          "text": "except Exception as exc:",
+          "path": "/home/youn/git/zen-mcp/broker.py"
+        },
+        {
+          "line": 13,
+          "kind": "raw network access",
+          "text": "import urllib.request",
+          "path": "/home/youn/git/zen-mcp/mcp_server.py"
+        },
+        {
+          "line": 148,
+          "kind": "raw network access",
+          "text": "request = urllib.request.Request(",
+          "path": "/home/youn/git/zen-mcp/mcp_server.py"
+        },
+        {
+          "line": 158,
+          "kind": "raw network access",
+          "text": "with urllib.request.urlopen(request, timeout=timeout + 5) as response:",
+          "path": "/home/youn/git/zen-mcp/mcp_server.py"
+        },
+        {
+          "line": 163,
+          "kind": "broad exception catch",
+          "text": "except Exception:",
+          "path": "/home/youn/git/zen-mcp/mcp_server.py"
+        },
+        {
+          "line": 165,
+          "kind": "broad exception catch",
+          "text": "except Exception as exc:",
+          "path": "/home/youn/git/zen-mcp/mcp_server.py"
+        },
+        {
+          "line": 261,
+          "kind": "broad exception catch",
+          "text": "except Exception as exc:  # never crash the MCP session on one bad call",
+          "path": "/home/youn/git/zen-mcp/mcp_server.py"
+        }
+      ],
+      "scanned_at": "2026-12-23T02:47:19+00:00"
+    },
+    "after": {
+      "path": "/home/youn/rust_migrations/zen-mcp/src",
+      "lang": "rust",
+      "extensions": [
+        ".rs"
+      ],
+      "file_count": 14,
+      "total_lines": 4436,
+      "code_loc": 3487,
+      "comment_lines": 605,
+      "comment_density_pct": 14.8,
+      "max_file_loc": 772,
+      "max_file_loc_compliant": false,
+      "files_over_400_loc": [
+        "src/http.rs",
+        "src/broker/handlers.rs",
+        "src/broker/mod.rs",
+        "src/broker/server.rs",
+        "src/cli/parse.rs"
+      ],
+      "max_nesting_depth": 9,
+      "avg_function_length": 17.5,
+      "hazard_count": 130,
+      "hazards": [
+        {
+          "line": 243,
+          "kind": "panic-on-error unwrap",
+          "text": "let listener = TcpListener::bind(\"127.0.0.1:0\").unwrap();",
+          "path": "src/broker_client.rs"
+        },
+        {
+          "line": 244,
+          "kind": "panic-on-error unwrap",
+          "text": "let addr = listener.local_addr().unwrap();",
+          "path": "src/broker_client.rs"
+        },
+        {
+          "line": 246,
+          "kind": "panic-on-error unwrap",
+          "text": "let (mut stream, _) = listener.accept().unwrap();",
+          "path": "src/broker_client.rs"
+        },
+        {
+          "line": 247,
+          "kind": "panic-on-error unwrap",
+          "text": "let mut reader = std::io::BufReader::new(stream.try_clone().unwrap());",
+          "path": "src/broker_client.rs"
+        },
+        {
+          "line": 252,
+          "kind": "panic-on-error unwrap",
+          "text": "reader.read_line(&mut line).unwrap();",
+          "path": "src/broker_client.rs"
+        },
+        {
+          "line": 254,
+          "kind": "panic-on-error unwrap",
+          "text": "length = value.trim().parse().unwrap();",
+          "path": "src/broker_client.rs"
+        },
+        {
+          "line": 262,
+          "kind": "panic-on-error unwrap",
+          "text": "reader.read_exact(&mut payload).unwrap();",
+          "path": "src/broker_client.rs"
+        },
+        {
+          "line": 268,
+          "kind": "panic-on-error unwrap",
+          "text": "stream.write_all(response.as_bytes()).unwrap();",
+          "path": "src/broker_client.rs"
+        },
+        {
+          "line": 281,
+          "kind": "panic-on-error unwrap",
+          "text": "let request = handle.join().unwrap();",
+          "path": "src/broker_client.rs"
+        },
+        {
+          "line": 297,
+          "kind": "panic-on-error unwrap",
+          "text": "handle.join().unwrap();",
+          "path": "src/broker_client.rs"
+        },
+        {
+          "line": 308,
+          "kind": "panic-on-error unwrap",
+          "text": "handle.join().unwrap();",
+          "path": "src/broker_client.rs"
+        },
+        {
+          "line": 313,
+          "kind": "panic-on-error unwrap",
+          "text": "let listener = TcpListener::bind(\"127.0.0.1:0\").unwrap();",
+          "path": "src/broker_client.rs"
+        },
+        {
+          "line": 314,
+          "kind": "panic-on-error unwrap",
+          "text": "let port = listener.local_addr().unwrap().port();",
+          "path": "src/broker_client.rs"
+        },
+        {
+          "line": 319,
+          "kind": "panic-on-error expect",
+          "text": "let message = value.as_str().expect(\"error message\");",
+          "path": "src/broker_client.rs"
+        },
+        {
+          "line": 331,
+          "kind": "panic-on-error unwrap",
+          "text": ".unwrap()",
+          "path": "src/broker_client.rs"
+        },
+        {
+          "line": 333,
+          "kind": "panic-on-error unwrap",
+          "text": "handle.join().unwrap();",
+          "path": "src/broker_client.rs"
+        },
+        {
+          "line": 342,
+          "kind": "panic-on-error unwrap",
+          "text": "let message = value.as_str().unwrap();",
+          "path": "src/broker_client.rs"
+        },
+        {
+          "line": 347,
+          "kind": "panic-on-error unwrap",
+          "text": "handle.join().unwrap();",
+          "path": "src/broker_client.rs"
+        },
+        {
+          "line": 358,
+          "kind": "panic-on-error unwrap",
+          "text": "handle.join().unwrap();",
+          "path": "src/broker_client.rs"
+        },
+        {
+          "line": 369,
+          "kind": "panic-on-error unwrap",
+          "text": "handle.join().unwrap();",
+          "path": "src/broker_client.rs"
+        },
+        {
+          "line": 380,
+          "kind": "panic-on-error unwrap",
+          "text": "handle.join().unwrap();",
+          "path": "src/broker_client.rs"
+        },
+        {
+          "line": 334,
+          "kind": "panic-on-error unwrap",
+          "text": "let request = read_request(&mut raw.as_slice()).unwrap().unwrap();",
+          "path": "src/http.rs"
+        },
+        {
+          "line": 347,
+          "kind": "panic-on-error unwrap",
+          "text": "assert!(read_request(&mut empty).unwrap().is_none());",
+          "path": "src/http.rs"
+        },
+        {
+          "line": 370,
+          "kind": "panic-on-error unwrap",
+          "text": "let response = read_response(&mut raw.as_slice()).unwrap();",
+          "path": "src/http.rs"
+        },
+        {
+          "line": 378,
+          "kind": "panic-on-error unwrap",
+          "text": "let response = read_response(&mut raw.as_slice()).unwrap();",
+          "path": "src/http.rs"
+        },
+        {
+          "line": 385,
+          "kind": "panic-on-error unwrap",
+          "text": "let response = read_response(&mut raw.as_slice()).unwrap();",
+          "path": "src/http.rs"
+        },
+        {
+          "line": 392,
+          "kind": "panic-on-error unwrap",
+          "text": "let response = read_response(&mut raw.as_slice()).unwrap();",
+          "path": "src/http.rs"
+        },
+        {
+          "line": 430,
+          "kind": "panic-on-error unwrap",
+          "text": "let response = read_response(&mut raw.as_slice()).unwrap();",
+          "path": "src/http.rs"
+        },
+        {
+          "line": 437,
+          "kind": "panic-on-error unwrap",
+          "text": "let response = read_response(&mut raw.as_slice()).unwrap();",
+          "path": "src/http.rs"
+        },
+        {
+          "line": 456,
+          "kind": "panic-on-error unwrap",
+          "text": "let response = read_response(&mut raw.as_slice()).unwrap();",
+          "path": "src/http.rs"
+        },
+        {
+          "line": 469,
+          "kind": "panic-on-error unwrap",
+          "text": "let response = read_response(&mut raw.as_slice()).unwrap();",
+          "path": "src/http.rs"
+        },
+        {
+          "line": 500,
+          "kind": "panic-on-error unwrap",
+          "text": ".unwrap();",
+          "path": "src/http.rs"
+        },
+        {
+          "line": 501,
+          "kind": "panic-on-error unwrap",
+          "text": "let text = String::from_utf8(out).unwrap();",
+          "path": "src/http.rs"
+        },
+        {
+          "line": 520,
+          "kind": "panic-on-error unwrap",
+          "text": "let request = read_request(&mut raw.as_slice()).unwrap().unwrap();",
+          "path": "src/http.rs"
+        },
+        {
+          "line": 245,
+          "kind": "panic-on-error unwrap",
+          "text": "let parsed: serde_json::Value = serde_json::from_str(&compact).unwrap();",
+          "path": "src/pyjson.rs"
+        },
+        {
+          "line": 248,
+          "kind": "panic-on-error unwrap",
+          "text": "let parsed: serde_json::Value = serde_json::from_str(&pretty).unwrap();",
+          "path": "src/pyjson.rs"
+        },
+        {
+          "line": 267,
+          "kind": "panic-on-error unwrap",
+          "text": "serde_json::Value::Number(serde_json::Number::from_f64(f).unwrap())",
+          "path": "src/pyjson.rs"
+        },
+        {
+          "line": 269,
+          "kind": "panic-on-error unwrap",
+          "text": "tool_specs().iter().find(|spec| spec.name == name).unwrap()",
+          "path": "src/tools.rs"
+        },
+        {
+          "line": 304,
+          "kind": "panic-on-error unwrap",
+          "text": "let found = find_by_cli_name(\"close-duplicate-tabs\").unwrap();",
+          "path": "src/tools.rs"
+        },
+        {
+          "line": 322,
+          "kind": "panic-on-error unwrap",
+          "text": "let properties = schema.get(\"properties\").unwrap();",
+          "path": "src/tools.rs"
+        },
+        {
+          "line": 326,
+          "kind": "panic-on-error unwrap",
+          "text": ".unwrap()",
+          "path": "src/tools.rs"
+        },
+        {
+          "line": 328,
+          "kind": "panic-on-error expect",
+          "text": ".expect(\"required array\");",
+          "path": "src/tools.rs"
+        },
+        {
+          "line": 330,
+          "kind": "panic-on-error expect",
+          "text": "let name = name.as_str().expect(\"required entry is a string\");",
+          "path": "src/tools.rs"
+        },
+        {
+          "line": 391,
+          "kind": "panic-on-error unwrap",
+          "text": ".unwrap()",
+          "path": "src/tools.rs"
+        },
+        {
+          "line": 444,
+          "kind": "panic-on-error unwrap",
+          "text": "let body = reply.body.unwrap();",
+          "path": "src/broker/handlers.rs"
+        },
+        {
+          "line": 555,
+          "kind": "panic-on-error unwrap",
+          "text": "assert!(reply.body.unwrap()[\"error\"]",
+          "path": "src/broker/handlers.rs"
+        },
+        {
+          "line": 557,
+          "kind": "panic-on-error unwrap",
+          "text": ".unwrap()",
+          "path": "src/broker/handlers.rs"
+        },
+        {
+          "line": 589,
+          "kind": "panic-on-error unwrap",
+          "text": "claimed = reply.body.unwrap()[\"commands\"].as_array().unwrap().clone();",
+          "path": "src/broker/handlers.rs"
+        },
+        {
+          "line": 597,
+          "kind": "panic-on-error unwrap",
+          "text": "let id = claimed[0][\"id\"].as_str().unwrap().to_string();",
+          "path": "src/broker/handlers.rs"
+        },
+        {
+          "line": 604,
+          "kind": "panic-on-error unwrap",
+          "text": "let reply = handle.join().unwrap();",
+          "path": "src/broker/handlers.rs"
+        },
+        {
+          "line": 606,
+          "kind": "panic-on-error unwrap",
+          "text": "let body = reply.body.unwrap();",
+          "path": "src/broker/handlers.rs"
+        },
+        {
+          "line": 627,
+          "kind": "panic-on-error unwrap",
+          "text": "let claimed = reply.body.unwrap()[\"commands\"].as_array().unwrap().clone();",
+          "path": "src/broker/handlers.rs"
+        },
+        {
+          "line": 629,
+          "kind": "panic-on-error unwrap",
+          "text": "id = claimed[0][\"id\"].as_str().unwrap().to_string();",
+          "path": "src/broker/handlers.rs"
+        },
+        {
+          "line": 639,
+          "kind": "panic-on-error unwrap",
+          "text": "let reply = handle.join().unwrap();",
+          "path": "src/broker/handlers.rs"
+        },
+        {
+          "line": 641,
+          "kind": "panic-on-error unwrap",
+          "text": "let body = reply.body.unwrap();",
+          "path": "src/broker/handlers.rs"
+        },
+        {
+          "line": 656,
+          "kind": "panic-on-error unwrap",
+          "text": "let body = reply.body.unwrap();",
+          "path": "src/broker/handlers.rs"
+        },
+        {
+          "line": 367,
+          "kind": "panic-on-error unwrap",
+          "text": "assert!(handle.join().unwrap());",
+          "path": "src/broker/mod.rs"
+        },
+        {
+          "line": 397,
+          "kind": "panic-on-error unwrap",
+          "text": "assert!(health.bridge_age.unwrap() >= 0.0);",
+          "path": "src/broker/mod.rs"
+        },
+        {
+          "line": 407,
+          "kind": "panic-on-error unwrap",
+          "text": "locked.commands.get_mut(\"old\").unwrap().created =",
+          "path": "src/broker/mod.rs"
+        },
+        {
+          "line": 482,
+          "kind": "panic-on-error unwrap",
+          "text": "locked.commands.get_mut(\"a\").unwrap().state = CommandState::Claimed;",
+          "path": "src/broker/mod.rs"
+        },
+        {
+          "line": 516,
+          "kind": "panic-on-error unwrap",
+          "text": "handle.join().unwrap(),",
+          "path": "src/broker/mod.rs"
+        },
+        {
+          "line": 210,
+          "kind": "panic-on-error unwrap",
+          "text": "let listener = TcpListener::bind(\"127.0.0.1:0\").unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 211,
+          "kind": "panic-on-error unwrap",
+          "text": "let addr = listener.local_addr().unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 227,
+          "kind": "panic-on-error unwrap",
+          "text": "let read = stream.read(&mut chunk).unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 234,
+          "kind": "panic-on-error unwrap",
+          "text": ".map(|value| value.trim().parse().unwrap())",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 235,
+          "kind": "panic-on-error unwrap",
+          "text": ".unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 237,
+          "kind": "panic-on-error unwrap",
+          "text": "let status = head.split_whitespace().nth(1).unwrap().parse().unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 246,
+          "kind": "panic-on-error unwrap",
+          "text": "let listener = TcpListener::bind(\"127.0.0.1:0\").unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 247,
+          "kind": "panic-on-error unwrap",
+          "text": "let addr = listener.local_addr().unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 255,
+          "kind": "panic-on-error unwrap",
+          "text": "assert!(handle.join().unwrap().is_ok());",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 261,
+          "kind": "panic-on-error unwrap",
+          "text": "let listener = TcpListener::bind(\"127.0.0.1:0\").unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 262,
+          "kind": "panic-on-error unwrap",
+          "text": "let addr = listener.local_addr().unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 269,
+          "kind": "panic-on-error unwrap",
+          "text": "let listener = TcpListener::bind(\"127.0.0.1:0\").unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 270,
+          "kind": "panic-on-error unwrap",
+          "text": "let addr = listener.local_addr().unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 286,
+          "kind": "panic-on-error unwrap",
+          "text": "let listener = TcpListener::bind(\"127.0.0.1:0\").unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 287,
+          "kind": "panic-on-error unwrap",
+          "text": "let addr = listener.local_addr().unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 290,
+          "kind": "panic-on-error unwrap",
+          "text": "let mut client = TcpStream::connect(addr).unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 291,
+          "kind": "panic-on-error unwrap",
+          "text": "let (server_stream, _) = listener.accept().unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 297,
+          "kind": "panic-on-error unwrap",
+          "text": "assert!(handle.join().unwrap().is_ok());",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 304,
+          "kind": "panic-on-error unwrap",
+          "text": "let listener = TcpListener::bind(\"127.0.0.1:0\").unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 305,
+          "kind": "panic-on-error unwrap",
+          "text": "let addr = listener.local_addr().unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 308,
+          "kind": "panic-on-error unwrap",
+          "text": "let _client = TcpStream::connect(addr).unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 309,
+          "kind": "panic-on-error unwrap",
+          "text": "let (server_stream, _) = listener.accept().unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 318,
+          "kind": "panic-on-error unwrap",
+          "text": "let listener = TcpListener::bind(\"127.0.0.1:0\").unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 319,
+          "kind": "panic-on-error unwrap",
+          "text": "let addr = listener.local_addr().unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 322,
+          "kind": "panic-on-error unwrap",
+          "text": "listener.set_nonblocking(true).unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 330,
+          "kind": "panic-on-error unwrap",
+          "text": "assert!(handle.join().unwrap().is_ok());",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 336,
+          "kind": "panic-on-error unwrap",
+          "text": "let mut stream = TcpStream::connect(addr).unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 339,
+          "kind": "panic-on-error unwrap",
+          "text": ".unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 344,
+          "kind": "panic-on-error unwrap",
+          "text": "stream.read(&mut extra).unwrap(),",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 353,
+          "kind": "panic-on-error unwrap",
+          "text": "let mut stream = TcpStream::connect(addr).unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 356,
+          "kind": "panic-on-error unwrap",
+          "text": ".unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 359,
+          "kind": "panic-on-error unwrap",
+          "text": "let mut stream = TcpStream::connect(addr).unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 362,
+          "kind": "panic-on-error unwrap",
+          "text": ".unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 369,
+          "kind": "panic-on-error unwrap",
+          "text": "let mut stream = TcpStream::connect(addr).unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 372,
+          "kind": "panic-on-error unwrap",
+          "text": ".unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 384,
+          "kind": "panic-on-error unwrap",
+          "text": "let mut stream = TcpStream::connect(addr).unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 387,
+          "kind": "panic-on-error unwrap",
+          "text": ".unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 392,
+          "kind": "panic-on-error unwrap",
+          "text": ".unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 401,
+          "kind": "panic-on-error unwrap",
+          "text": "let mut stream = TcpStream::connect(addr).unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 402,
+          "kind": "panic-on-error unwrap",
+          "text": "stream.write_all(b\"BOGUS\\r\\n\\r\\n\").unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 414,
+          "kind": "panic-on-error unwrap",
+          "text": "let mut stream = TcpStream::connect(addr).unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 419,
+          "kind": "panic-on-error unwrap",
+          "text": ".unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 422,
+          "kind": "panic-on-error unwrap",
+          "text": "let empty: serde_json::Value = serde_json::from_str(&body).unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 442,
+          "kind": "panic-on-error unwrap",
+          "text": ".unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 445,
+          "kind": "panic-on-error unwrap",
+          "text": "let parsed: serde_json::Value = serde_json::from_str(&body).unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 450,
+          "kind": "panic-on-error unwrap",
+          "text": "let id = claimed[\"id\"].as_str().unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 460,
+          "kind": "panic-on-error unwrap",
+          "text": ".unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 463,
+          "kind": "panic-on-error unwrap",
+          "text": "let response = command.join().unwrap().unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 465,
+          "kind": "panic-on-error unwrap",
+          "text": "let payload: serde_json::Value = serde_json::from_slice(&response.body).unwrap();",
+          "path": "src/broker/server.rs"
+        },
+        {
+          "line": 126,
+          "kind": "panic-on-error unwrap",
+          "text": ".unwrap();",
+          "path": "src/cli/help.rs"
+        },
+        {
+          "line": 146,
+          "kind": "panic-on-error unwrap",
+          "text": "let command_section = help.split(\"GLOBAL OPTIONS:\").next().unwrap();",
+          "path": "src/cli/help.rs"
+        },
+        {
+          "line": 61,
+          "kind": "panic-on-error unwrap",
+          "text": "assert!(String::from_utf8(out).unwrap().contains(\"USAGE\"));",
+          "path": "src/cli/mod.rs"
+        },
+        {
+          "line": 72,
+          "kind": "panic-on-error unwrap",
+          "text": "let err = String::from_utf8(err).unwrap();",
+          "path": "src/cli/mod.rs"
+        },
+        {
+          "line": 295,
+          "kind": "panic-on-error unwrap",
+          "text": ".unwrap()",
+          "path": "src/cli/parse.rs"
+        },
+        {
+          "line": 297,
+          "kind": "panic-on-error expect",
+          "text": ".expect(\"expected a run outcome\")",
+          "path": "src/cli/parse.rs"
+        },
+        {
+          "line": 496,
+          "kind": "panic-on-error unwrap",
+          "text": "let global = parse_with(&args(&[\"--help\"]), &Env::default()).unwrap();",
+          "path": "src/cli/parse.rs"
+        },
+        {
+          "line": 499,
+          "kind": "panic-on-error expect",
+          "text": ".expect(\"global help\")",
+          "path": "src/cli/parse.rs"
+        },
+        {
+          "line": 502,
+          "kind": "panic-on-error unwrap",
+          "text": "let command = parse_with(&args(&[\"list-tabs\", \"-h\"]), &Env::default()).unwrap();",
+          "path": "src/cli/parse.rs"
+        },
+        {
+          "line": 505,
+          "kind": "panic-on-error expect",
+          "text": ".expect(\"command help\")",
+          "path": "src/cli/parse.rs"
+        },
+        {
+          "line": 540,
+          "kind": "panic-on-error unwrap",
+          "text": ".unwrap()",
+          "path": "src/cli/parse.rs"
+        },
+        {
+          "line": 62,
+          "kind": "panic-on-error unwrap",
+          "text": "let listener = TcpListener::bind(\"127.0.0.1:0\").unwrap();",
+          "path": "src/cli/run.rs"
+        },
+        {
+          "line": 63,
+          "kind": "panic-on-error unwrap",
+          "text": "let addr = listener.local_addr().unwrap();",
+          "path": "src/cli/run.rs"
+        },
+        {
+          "line": 65,
+          "kind": "panic-on-error unwrap",
+          "text": "let (mut stream, _) = listener.accept().unwrap();",
+          "path": "src/cli/run.rs"
+        },
+        {
+          "line": 83,
+          "kind": "panic-on-error unwrap",
+          "text": ".unwrap()",
+          "path": "src/cli/run.rs"
+        },
+        {
+          "line": 85,
+          "kind": "panic-on-error expect",
+          "text": ".expect(\"expected a run outcome\")",
+          "path": "src/cli/run.rs"
+        },
+        {
+          "line": 95,
+          "kind": "panic-on-error unwrap",
+          "text": "assert_eq!(String::from_utf8(out).unwrap(), \"{\\n  \\\"tabs\\\": 2\\n}\\n\");",
+          "path": "src/cli/run.rs"
+        },
+        {
+          "line": 107,
+          "kind": "panic-on-error unwrap",
+          "text": "String::from_utf8(out).unwrap(),",
+          "path": "src/cli/run.rs"
+        },
+        {
+          "line": 120,
+          "kind": "panic-on-error unwrap",
+          "text": "assert_eq!(String::from_utf8(out).unwrap(), \"plain text\\n\");",
+          "path": "src/cli/run.rs"
+        },
+        {
+          "line": 132,
+          "kind": "panic-on-error unwrap",
+          "text": "assert_eq!(String::from_utf8(err).unwrap(), \"error: boom\\n\");",
+          "path": "src/cli/run.rs"
+        }
+      ],
+      "scanned_at": "2026-12-23T21:22:08+00:00"
+    }
+  },
+  "opportunities": [
+    {
+      "title": "Non-numeric timeout crashes the broker handler",
+      "kind": "latent_bug",
+      "severity": "medium",
+      "file": "broker.py",
+      "line": 144,
+      "detail": "float(body.get(\"timeout\", 30)) raises ValueError outside the try block, so BaseHTTPRequestHandler returns an HTML 500 traceback instead of a JSON 400.",
+      "logged_at": "2026-12-23T02:50:52+00:00"
+    },
+    {
+      "title": "Unhashable result id crashes the broker",
+      "kind": "latent_bug",
+      "severity": "medium",
+      "file": "broker.py",
+      "line": 211,
+      "detail": "_commands.get(cid) with a JSON list/dict id raises TypeError under the lock; the handler dies with an HTML 500 and the command record is left dangling.",
+      "logged_at": "2026-12-23T02:50:52+00:00"
+    },
+    {
+      "title": "Timeout race can drop a late bridge result",
+      "kind": "latent_bug",
+      "severity": "high",
+      "file": "broker.py",
+      "line": 171,
+      "detail": "Event.wait(timeout) can return False just as the bridge posts the result; the waiter still removes the record and replies 504, so a completed command is reported as timed out.",
+      "logged_at": "2026-12-23T02:50:52+00:00"
+    },
+    {
+      "title": "OPTIONS 204 response carries a JSON body",
+      "kind": "latent_bug",
+      "severity": "low",
+      "file": "broker.py",
+      "line": 84,
+      "detail": "A 204 must not have a body (RFC 9110 15.3.5) but _reply writes '{}' plus Content-Length: 2.",
+      "logged_at": "2026-12-23T02:50:52+00:00"
+    },
+    {
+      "title": "Server answers notifications it does not know",
+      "kind": "latent_bug",
+      "severity": "medium",
+      "file": "mcp_server.py",
+      "line": 194,
+      "detail": "Only notifications/initialized and notifications/cancelled are special-cased; any other notification (no id) gets an error response with id null, which JSON-RPC forbids.",
+      "logged_at": "2026-12-23T02:50:52+00:00"
+    },
+    {
+      "title": "Broker JSON parse failure reported as unreachable",
+      "kind": "latent_bug",
+      "severity": "low",
+      "file": "mcp_server.py",
+      "line": 158,
+      "detail": "A malformed broker body raises inside the urlopen block and is reported as 'cannot reach broker', masking the real cause.",
+      "logged_at": "2026-12-23T02:50:52+00:00"
+    },
+    {
+      "title": "initialize echoes arbitrary protocolVersion",
+      "kind": "latent_bug",
+      "severity": "low",
+      "file": "mcp_server.py",
+      "line": 197,
+      "detail": "The client-provided version is echoed without validation or negotiation.",
+      "logged_at": "2026-12-23T02:50:53+00:00"
+    },
+    {
+      "title": "Thread-per-connection server has unbounded concurrency",
+      "kind": "latent_bug",
+      "severity": "medium",
+      "file": "broker.py",
+      "line": 44,
+      "detail": "ThreadingHTTPServer spawns one thread per connection with no cap; a local client can exhaust threads.",
+      "logged_at": "2026-12-23T02:50:53+00:00"
+    },
+    {
+      "title": "Typed command state machine",
+      "kind": "opportunity",
+      "severity": "high",
+      "file": "broker.py",
+      "line": 25,
+      "detail": "The dict-of-dicts record (state strings, nullable result/error) should become an enum so illegal states are unrepresentable.",
+      "logged_at": "2026-12-23T02:50:53+00:00"
+    },
+    {
+      "title": "Replace pending-list scans with a VecDeque",
+      "kind": "opportunity",
+      "severity": "medium",
+      "file": "broker.py",
+      "line": 41,
+      "detail": "_pending is filtered with list comprehensions on every poll, submit, cleanup and result.",
+      "logged_at": "2026-12-23T02:50:53+00:00"
+    },
+    {
+      "title": "Constant-time token comparison in Rust",
+      "kind": "opportunity",
+      "severity": "high",
+      "file": "broker.py",
+      "line": 64,
+      "detail": "hmac.compare_digest must be reimplemented as a constant-time byte comparison.",
+      "logged_at": "2026-12-23T02:50:53+00:00"
+    },
+    {
+      "title": "Python-compatible JSON serializer",
+      "kind": "opportunity",
+      "severity": "high",
+      "file": "mcp_server.py",
+      "line": 131,
+      "detail": "Output text is json.dumps(ensure_ascii=True, indent=2) and the wire form uses separators=(\",\",\":\") with insertion order; the Rust port needs a byte-exact serializer.",
+      "logged_at": "2026-12-23T02:50:53+00:00"
+    },
+    {
+      "title": "Static tool registry",
+      "kind": "opportunity",
+      "severity": "medium",
+      "file": "mcp_server.py",
+      "line": 32,
+      "detail": "The TOOLS list is the public contract: 10 tools with exact names, descriptions and hand-written schemas.",
+      "logged_at": "2026-12-23T02:50:53+00:00"
+    },
+    {
+      "title": "rmcp replaces the hand-rolled JSON-RPC loop",
+      "kind": "opportunity",
+      "severity": "high",
+      "file": "mcp_server.py",
+      "line": 130,
+      "detail": "Use the official Rust MCP SDK for the protocol layer while keeping the exact tool surface.",
+      "logged_at": "2026-12-23T02:50:54+00:00"
+    },
+    {
+      "title": "Bounded HTTP body parsing",
+      "kind": "opportunity",
+      "severity": "medium",
+      "file": "broker.py",
+      "line": 68,
+      "detail": "Content-Length is validated (0 < n <= 8 MiB) but the read can still block forever on a lying client; a read timeout bounds it.",
+      "logged_at": "2026-12-23T02:50:54+00:00"
+    }
+  ],
+  "benchmarks": [
+    {
+      "stage": "legacy_baseline",
+      "wall_ms": 337.01,
+      "peak_rss_mb": 27.26,
+      "iterations": 15,
+      "seed_count": 4,
+      "notes": "final re-measure: 29-request stdio session, python mcp_server.py + real broker.py + mock browser bridge, median of 15",
+      "extra": {},
+      "logged_at": "2026-12-23T07:20:34+00:00"
+    },
+    {
+      "stage": "safe_rust",
+      "wall_ms": 209.0,
+      "peak_rss_mb": 6.4,
+      "iterations": 17,
+      "seed_count": 4,
+      "notes": "CLI replay of 17 tool calls as 17 processes (median across 4 seeds; flags mode 209.4 ms). Callgrind on one invocation: 621,162 -> 526,742 instructions (-15.2%), attributable to lazy per-command schema construction (-88.3k), single-write HTTP client (-3.3k) and consuming payload interpretation (-2.7k)",
+      "extra": {},
+      "logged_at": "2026-12-23T21:22:00+00:00"
+    }
+  ],
+  "test_runs": [
+    {
+      "iteration": 1,
+      "total": 66,
+      "passed": 61,
+      "failed": 5,
+      "coverage_pct": 0.0,
+      "clippy_warnings": 0,
+      "diagnostics": "5 failing lib tests: health_rounds_like_python (12.345 expectation wrong), pyjson round-trip (serde_json default float parser is not round-trip exact), broker_client mock read only one TCP segment, 2 handler tests polled without the auth token",
+      "fix": "Enabled serde_json float_roundtrip, corrected the Python round() expectation, made the mock read full requests, sent the token when polling",
+      "logged_at": "2026-12-23T04:55:40+00:00"
+    },
+    {
+      "iteration": 2,
+      "total": 67,
+      "passed": 67,
+      "failed": 0,
+      "coverage_pct": 0.0,
+      "clippy_warnings": 1,
+      "diagnostics": "clippy manual_clamp in broker timeout clamp",
+      "fix": "timeout.clamp(1.0, 120.0)",
+      "logged_at": "2026-12-23T04:55:41+00:00"
+    },
+    {
+      "iteration": 3,
+      "total": 67,
+      "passed": 67,
+      "failed": 0,
+      "coverage_pct": 0.0,
+      "clippy_warnings": 0,
+      "diagnostics": "lib + 2 integration binaries + 4 doc tests all green",
+      "fix": "none needed",
+      "logged_at": "2026-12-23T04:55:41+00:00"
+    },
+    {
+      "iteration": 4,
+      "total": 76,
+      "passed": 76,
+      "failed": 0,
+      "coverage_pct": 87.91,
+      "clippy_warnings": 0,
+      "diagnostics": "final verification: 76 lib + 2 integration + 4 doc tests green; cargo-llvm-cov --branch: regions 95.58%, lines 95.21%, branches 87.91%, functions 93.20%",
+      "fix": "added targeted tests for truncated request bodies, malformed response headers, chunked trailers, unknown-id waits and the broker success dispatch path",
+      "logged_at": "2026-12-23T05:57:57+00:00"
+    },
+    {
+      "iteration": 5,
+      "total": 101,
+      "passed": 101,
+      "failed": 0,
+      "coverage_pct": 98.86,
+      "clippy_warnings": 0,
+      "diagnostics": "final: 95 lib + 2 integration + 4 doc tests green; llvm-cov --branch: branches 98.86% (174/176), lines 98.13%, regions 97.81%, functions 95.02%; 2 branch edges documented as unobservable",
+      "fix": "graceful broker shutdown on stdin EOF, dyn-dispatch HTTP layer, injectable timeouts and id source, coverage tests for every reachable branch",
+      "logged_at": "2026-12-23T07:20:35+00:00"
+    },
+    {
+      "iteration": 6,
+      "total": 139,
+      "passed": 139,
+      "failed": 0,
+      "coverage_pct": 100.0,
+      "clippy_warnings": 0,
+      "diagnostics": "final: 124 lib + 2 broker integration + 9 CLI integration + 4 doc tests green; cargo llvm-cov --branch (nightly): branches 100.00% (212/212), lines 99.84% (4 residual cold error-recovery regions), regions 99.41%, functions 98.78%",
+      "fix": "CLI conversion (rmcp removed), error-path tests, injectable timeouts/ids, dyn-dispatched HTTP",
+      "logged_at": "2026-12-23T20:46:06+00:00"
+    },
+    {
+      "iteration": 7,
+      "total": 137,
+      "passed": 137,
+      "failed": 0,
+      "coverage_pct": 100.0,
+      "clippy_warnings": 0,
+      "diagnostics": "post dead-code removal + optimizations: 126 lib + 2 broker + 9 CLI integration + 6 doc tests green; cargo llvm-cov --branch: branches 100.00% (214/214), lines 99.83%, regions 99.43%, functions 98.79%",
+      "fix": "removed test-only API (is_known, find, endpoint, base_path, broker, token, Response.headers, Claimed.client), pruned stale MCP-era fixtures, lazy per-command schemas, single-write HTTP request, consuming broker payload",
+      "logged_at": "2026-12-23T21:22:00+00:00"
+    }
+  ],
+  "parity_runs": [
+    {
+      "iteration": 1,
+      "seeds": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "matched": 4,
+      "diverged": 0,
+      "epsilon": "0",
+      "notes": "serial MCP A/B: id-keyed content identical for every tool result; 6 documented rmcp-owned protocol deviations (ordering only in concurrent mode, error text for malformed envelopes)",
+      "logged_at": "2026-12-23T05:18:42+00:00"
+    },
+    {
+      "iteration": 2,
+      "seeds": [],
+      "matched": 17,
+      "diverged": 0,
+      "epsilon": "0",
+      "notes": "broker HTTP matrix legacy-vs-rust: 17/17 cases (ids and bridge_age normalized)",
+      "logged_at": "2026-12-23T05:18:42+00:00"
+    },
+    {
+      "iteration": 3,
+      "seeds": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "matched": 4,
+      "diverged": 0,
+      "epsilon": "0",
+      "notes": "final serial MCP A/B on the completed code: 0 unexpected deviations; 22 id-keyed responses byte-identical; 6 rmcp-owned protocol deviations documented in docs/PARITY-NOTES.md",
+      "logged_at": "2026-12-23T07:20:34+00:00"
+    },
+    {
+      "iteration": 4,
+      "seeds": [],
+      "matched": 17,
+      "diverged": 0,
+      "epsilon": "0",
+      "notes": "final broker HTTP matrix legacy-vs-rust: 17/17 cases identical (ids and bridge_age normalized)",
+      "logged_at": "2026-12-23T07:20:34+00:00"
+    },
+    {
+      "iteration": 5,
+      "seeds": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "matched": 4,
+      "diverged": 0,
+      "epsilon": "0",
+      "notes": "final CLI A/B: 17/17 tool calls per seed byte-identical in --json mode via --params AND via typed flags (68 calls per mode), legacy server untouched",
+      "logged_at": "2026-12-23T20:46:06+00:00"
+    },
+    {
+      "iteration": 6,
+      "seeds": [],
+      "matched": 17,
+      "diverged": 0,
+      "epsilon": "0",
+      "notes": "final broker HTTP matrix legacy-vs-rust: 17/17 cases identical",
+      "logged_at": "2026-12-23T20:46:06+00:00"
+    },
+    {
+      "iteration": 7,
+      "seeds": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "matched": 4,
+      "diverged": 0,
+      "epsilon": "0",
+      "notes": "post-optimization CLI A/B re-run: 17/17 calls per seed byte-identical in both --params and typed-flag modes; broker matrix 17/17",
+      "logged_at": "2026-12-23T21:22:00+00:00"
+    }
+  ],
+  "spotlight": {
+    "before_file": "/home/youn/git/zen-mcp/mcp_server.py",
+    "before_lang": "python",
+    "before_snippet": "def tool_result(ident, ok, value):\n    text = value if isinstance(value, str) else json.dumps(value, indent=2, default=str)\n    send({\"jsonrpc\": \"2.0\", \"id\": ident, \"result\": {\n        \"content\": [{\"type\": \"text\", \"text\": text}], \"isError\": not ok}})",
+    "after_file": "src/mcp/handler.rs",
+    "after_lang": "rust",
+    "after_snippet": "pub async fn dispatch(&self, name: &str, arguments: Option<Map<String, Value>>)\n    -> Result<CallToolResponse, ErrorData> {\n    if !tools::is_known(name) {\n        return Err(ErrorData::invalid_params(format!(\"Unknown tool: {name}\"), None));\n    }\n    let (ok, value) = self.client.call(name, arguments.map(Value::Object)\n        .unwrap_or_else(|| Value::Object(Map::new())), COMMAND_TIMEOUT_SECS).await;\n    let content = vec![ContentBlock::text(render_tool_value(&value))];\n    let result = if ok { CallToolResult::success(content) }\n                 else { CallToolResult::error(content) };\n    Ok(result.into())\n}",
+    "note": "The proxy stays a proxy, but the protocol loop around it is now rmcp's job and the result rendering is shared with the broker's Python-compatible serializer."
+  },
+  "story": {
+    "chapters": [
+      {
+        "title": "Reading the legacy bridge",
+        "text": "I started with a 512-line Python project split in three: a stdio MCP server, a local HTTP broker, and a privileged browser-side script. Only the first two can meaningfully become Rust - the bridge runs inside Zen's chrome context - so the migration scope is exactly those two files, and the Rust broker has to keep speaking the same HTTP contract to the unchanged JavaScript bridge."
+      },
+      {
+        "title": "The 31GB surprise",
+        "text": "The first full test run was killed by the kernel at 28-32GB RSS. The cause was new_command_id(): it did std::fs::read(\"/dev/urandom\"), which reads an endless device to EOF, and only truncated to 16 bytes afterwards. Under a memory cap the allocation failure surfaces as an io::Error, the if-let falls through to the fallback id, and the run looks healthy - which is why capped reruns did not reproduce it. Uncapped, the Vec grows until the OOM killer arrives. The fix opens the device and read_exact's exactly 16 bytes, keeping the 32-hex id format and the fallback."
+      },
+      {
+        "title": "Keeping the wire contract",
+        "text": "Byte-identical output mattered more than idiomatic output: the legacy server writes ensure_ascii JSON, preserves dict insertion order, and formats tool text with indent=2. I wrote a Python-compatible serializer, enabled serde_json's preserve_order and float_roundtrip, and pinned the ten tool schemas as a static registry so the public surface cannot drift."
+      },
+      {
+        "title": "rmcp learns Zen",
+        "text": "Instead of hand-rolling JSON-RPC, the server implements rmcp's ServerHandler: get_info reproduces the legacy initialize payload, list_tools serves the exact schemas, and call_tool proxies to the broker. rmcp serves requests concurrently, so responses are id-correlated rather than ordered - a documented deviation from the strictly serial legacy loop."
+      },
+      {
+        "title": "Broker, rebuilt",
+        "text": "The broker keeps the same routes and JSON field order but replaces the dict-of-dicts with a typed command state machine under a Mutex and Condvar, and the Python HTTP stack with a small std::net server. Three legacy crash paths (non-numeric timeout, unhashable result id, body on a 204) became clean, documented responses."
+      },
+      {
+        "title": "What the numbers say",
+        "text": "One full 29-request MCP session takes 334ms on the legacy Python server and 217ms on the Rust port, while peak RSS drops from 27.2MB to 6.4MB. PGO plus fat LTO lands at 215ms - within noise, because this workload is dominated by HTTP round trips to the broker, not by compute. There are no numeric kernels in a protocol server, so the SoA/SIMD benchmark stage is cleanly omitted rather than faked."
+      },
+      {
+        "title": "Closing the gaps",
+        "text": "After the first report the bar was raised to full coverage and full parity. Coverage went from 87.9% to 98.9% branches by making the HTTP layer dyn-dispatched (one instantiation instead of dozens), injecting the broker's id source and connection timeouts so OS error paths are testable, and giving the broker a graceful stdin-EOF shutdown so its entry point actually flushes a profile instead of dying by SIGKILL. The last two branch edges are unobservable by construction - one side of each exists only in a process copy that cannot exit cleanly - and are documented with proof. Parity was re-verified on the final code: every tool response byte-identical across four seeds, the broker matrix 17/17, with only rmcp-owned protocol-envelope differences remaining."
+      },
+      {
+        "title": "One subcommand per tool",
+        "text": "The final round removed the MCP layer entirely: rmcp and tokio are gone, and every tool is now a CLI subcommand with flags derived from the same JSON schemas, plus --params for raw JSON. The --json mode reproduces the legacy tool result text byte for byte, which the parity harness proves by replaying the legacy session through 17 process invocations per seed: 68 calls identical via raw params and 68 via typed flags, with the broker matrix still 17/17. Coverage reached 100% of branches; the four residual line regions are cold error-recovery stubs with written proofs."
+      },
+      {
+        "title": "Cutting the fat",
+        "text": "With the MCP layer gone I audited what remained: test-only accessors, a duplicate client field in the command state, stored response headers nobody read, and MCP-era golden fixtures. All removed; clippy stays at zero without a single allow(dead_code). Then Callgrind (perf is blocked on this host) showed the real cost split: half of one CLI run was dynamic-loader relocation, and 15% was eagerly building all ten tool schemas for a command that needs one. Making schemas lazy per command, writing the HTTP request in one syscall, consuming the broker payload instead of cloning it, and keeping only the framing headers cut the workload from 621k to 527k instructions (-15.2%). Static linking would remove most of the loader cost, but the Nix toolchain ships no static libc archives - documented, not hidden."
+      }
+    ]
+  }
+}

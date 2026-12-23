@@ -1,0 +1,40 @@
+{
+  "mode": "cli-flags",
+  "rust_binary": "target/release/zen-mcp",
+  "seeds": [
+    {
+      "seed": 0,
+      "calls": 17,
+      "matched": 17,
+      "diverged": 0,
+      "total_wall_ms": 207.67,
+      "details": []
+    },
+    {
+      "seed": 1,
+      "calls": 17,
+      "matched": 17,
+      "diverged": 0,
+      "total_wall_ms": 208.07,
+      "details": []
+    },
+    {
+      "seed": 2,
+      "calls": 17,
+      "matched": 17,
+      "diverged": 0,
+      "total_wall_ms": 218.39,
+      "details": []
+    },
+    {
+      "seed": 3,
+      "calls": 17,
+      "matched": 17,
+      "diverged": 0,
+      "total_wall_ms": 209.42,
+      "details": []
+    }
+  ],
+  "matched": 4,
+  "diverged": 0
+}

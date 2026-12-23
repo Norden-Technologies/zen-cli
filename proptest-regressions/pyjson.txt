@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 96da60b5a0a61c4790f652da5f16caf4e7a3abca494d52bde663a21da133c780 # shrinks to value = Array [Object {"": Number(-4.300657912542397e+197)}]

@@ -1,0 +1,6 @@
+/target/
+/pgo-data/
+*.profraw
+*.profdata
+
+/artifacts/pgo/

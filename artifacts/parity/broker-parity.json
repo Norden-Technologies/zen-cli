@@ -1,0 +1,375 @@
+{
+  "mode": "broker",
+  "cases": [
+    {
+      "case": "health_initial",
+      "match": true,
+      "python": {
+        "status": 200,
+        "payload": {
+          "ok": true,
+          "queued": 0,
+          "bridge": null,
+          "bridge_age": null
+        }
+      },
+      "rust": {
+        "status": 200,
+        "payload": {
+          "ok": true,
+          "queued": 0,
+          "bridge": null,
+          "bridge_age": null
+        }
+      }
+    },
+    {
+      "case": "poll_unauthorized",
+      "match": true,
+      "python": {
+        "status": 401,
+        "payload": {
+          "error": "unauthorized"
+        }
+      },
+      "rust": {
+        "status": 401,
+        "payload": {
+          "error": "unauthorized"
+        }
+      }
+    },
+    {
+      "case": "poll_wrong_token",
+      "match": true,
+      "python": {
+        "status": 401,
+        "payload": {
+          "error": "unauthorized"
+        }
+      },
+      "rust": {
+        "status": 401,
+        "payload": {
+          "error": "unauthorized"
+        }
+      }
+    },
+    {
+      "case": "poll_empty",
+      "match": true,
+      "python": {
+        "status": 200,
+        "payload": {
+          "commands": []
+        }
+      },
+      "rust": {
+        "status": 200,
+        "payload": {
+          "commands": []
+        }
+      }
+    },
+    {
+      "case": "command_unauthorized",
+      "match": true,
+      "python": {
+        "status": 401,
+        "payload": {
+          "error": "unauthorized"
+        }
+      },
+      "rust": {
+        "status": 401,
+        "payload": {
+          "error": "unauthorized"
+        }
+      }
+    },
+    {
+      "case": "command_empty_body",
+      "match": true,
+      "python": {
+        "status": 400,
+        "payload": {
+          "error": "command is required"
+        }
+      },
+      "rust": {
+        "status": 400,
+        "payload": {
+          "error": "command is required"
+        }
+      }
+    },
+    {
+      "case": "command_missing",
+      "match": true,
+      "python": {
+        "status": 400,
+        "payload": {
+          "error": "command is required"
+        }
+      },
+      "rust": {
+        "status": 400,
+        "payload": {
+          "error": "command is required"
+        }
+      }
+    },
+    {
+      "case": "command_bad_params",
+      "match": true,
+      "python": {
+        "status": 400,
+        "payload": {
+          "error": "params must be an object"
+        }
+      },
+      "rust": {
+        "status": 400,
+        "payload": {
+          "error": "params must be an object"
+        }
+      }
+    },
+    {
+      "case": "result_unknown",
+      "match": true,
+      "python": {
+        "status": 404,
+        "payload": {
+          "error": "unknown command id"
+        }
+      },
+      "rust": {
+        "status": 404,
+        "payload": {
+          "error": "unknown command id"
+        }
+      }
+    },
+    {
+      "case": "result_non_string_id",
+      "match": true,
+      "python": {
+        "status": 404,
+        "payload": {
+          "error": "unknown command id"
+        }
+      },
+      "rust": {
+        "status": 404,
+        "payload": {
+          "error": "unknown command id"
+        }
+      }
+    },
+    {
+      "case": "get_unknown",
+      "match": true,
+      "python": {
+        "status": 404,
+        "payload": {
+          "error": "not found"
+        }
+      },
+      "rust": {
+        "status": 404,
+        "payload": {
+          "error": "not found"
+        }
+      }
+    },
+    {
+      "case": "post_unknown",
+      "match": true,
+      "python": {
+        "status": 404,
+        "payload": {
+          "error": "not found"
+        }
+      },
+      "rust": {
+        "status": 404,
+        "payload": {
+          "error": "not found"
+        }
+      }
+    },
+    {
+      "case": "options",
+      "match": true,
+      "python": {
+        "status": 204,
+        "payload": null
+      },
+      "rust": {
+        "status": 204,
+        "payload": null
+      }
+    },
+    {
+      "case": "round_trip_success",
+      "match": true,
+      "python": {
+        "claimed": {
+          "id": "<id>",
+          "command": "list_tabs",
+          "params": {
+            "workspace": "Work"
+          }
+        },
+        "ack": {
+          "status": 200,
+          "payload": {
+            "ok": true
+          }
+        },
+        "command": {
+          "status": 200,
+          "payload": {
+            "id": "<id>",
+            "ok": true,
+            "bridge": "parity-bridge",
+            "result": {
+              "tabs": [
+                {
+                  "id": "t1"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "rust": {
+        "claimed": {
+          "id": "<id>",
+          "command": "list_tabs",
+          "params": {
+            "workspace": "Work"
+          }
+        },
+        "ack": {
+          "status": 200,
+          "payload": {
+            "ok": true
+          }
+        },
+        "command": {
+          "status": 200,
+          "payload": {
+            "id": "<id>",
+            "ok": true,
+            "bridge": "parity-bridge",
+            "result": {
+              "tabs": [
+                {
+                  "id": "t1"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": "round_trip_failure",
+      "match": true,
+      "python": {
+        "claimed": {
+          "id": "<id>",
+          "command": "activate_workspace",
+          "params": {
+            "workspace": "missing"
+          }
+        },
+        "ack": {
+          "status": 200,
+          "payload": {
+            "ok": true
+          }
+        },
+        "command": {
+          "status": 500,
+          "payload": {
+            "id": "<id>",
+            "ok": false,
+            "bridge": "parity-bridge",
+            "error": "Error: workspace not found: missing"
+          }
+        }
+      },
+      "rust": {
+        "claimed": {
+          "id": "<id>",
+          "command": "activate_workspace",
+          "params": {
+            "workspace": "missing"
+          }
+        },
+        "ack": {
+          "status": 200,
+          "payload": {
+            "ok": true
+          }
+        },
+        "command": {
+          "status": 500,
+          "payload": {
+            "id": "<id>",
+            "ok": false,
+            "bridge": "parity-bridge",
+            "error": "Error: workspace not found: missing"
+          }
+        }
+      }
+    },
+    {
+      "case": "health_after",
+      "match": true,
+      "python": {
+        "status": 200,
+        "payload": {
+          "ok": true,
+          "queued": 0,
+          "bridge": "parity-bridge",
+          "bridge_age": "<age>"
+        }
+      },
+      "rust": {
+        "status": 200,
+        "payload": {
+          "ok": true,
+          "queued": 0,
+          "bridge": "parity-bridge",
+          "bridge_age": "<age>"
+        }
+      }
+    },
+    {
+      "case": "command_timeout",
+      "match": true,
+      "python": {
+        "status": 504,
+        "payload": {
+          "id": "<id>",
+          "ok": false,
+          "error": "timed out waiting for the browser bridge (is Zen running with the zen-bridge script loaded?)"
+        }
+      },
+      "rust": {
+        "status": 504,
+        "payload": {
+          "id": "<id>",
+          "ok": false,
+          "error": "timed out waiting for the browser bridge (is Zen running with the zen-bridge script loaded?)"
+        }
+      }
+    }
+  ],
+  "matched": 17,
+  "diverged": 0
+}
