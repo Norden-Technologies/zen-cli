@@ -1,5 +1,5 @@
 /*
- * zen-bridge.uc.js — privileged browser side of the Zen MCP integration.
+ * zen-bridge.uc.js — privileged browser side of the Zen CLI integration.
  *
  * Loaded by fx-autoconfig into every Zen browser window. It polls the local
  * HTTP broker, executes commands against gBrowser / gZenWorkspaces with full
@@ -8,25 +8,25 @@
  */
 
 const BROKER = "http://127.0.0.1:8765";
-const TOKEN = "zen-mcp-local";
+const TOKEN = "zen-cli-local";
 const CLIENT = "zen-bridge-" + Math.random().toString(36).slice(2);
 const POLL_MS = 750;
-const ID_ATTR = "data-zen-mcp-id";
+const ID_ATTR = "data-zen-cli-id";
 
 let started = false;
 let tabSeq = 0;
 
 function log(...args) {
-  console.log("[zen-mcp]", ...args);
+  console.log("[zen-cli]", ...args);
 }
 function warn(...args) {
-  console.warn("[zen-mcp]", ...args);
+  console.warn("[zen-cli]", ...args);
 }
 
 log("script evaluated", typeof window.gBrowser !== "undefined", typeof window.gZenWorkspaces !== "undefined");
 
 // Durable diagnostics: write to /tmp so we can confirm loading without the console.
-const MARKER_PATH = "/tmp/zen-mcp-bridge.log";
+const MARKER_PATH = "/tmp/zen-cli-bridge.log";
 function mark(msg) {
   const text = new Date().toISOString() + " " + msg + "\n";
   try {

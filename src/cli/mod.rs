@@ -1,11 +1,11 @@
-//! Command-line interface for the zen-mcp broker client.
+//! Command-line interface for the zen-cli broker client.
 //!
 //! The CLI replaces the legacy stdio MCP server: every MCP tool is now a
 //! subcommand and `--json` reproduces the legacy tool result text byte for
 //! byte.
 //!
 //! ```
-//! use zen_mcp::cli::{parse_with, Env, ParseOutcome};
+//! use zen_cli::cli::{parse_with, Env, ParseOutcome};
 //! let args = vec!["list-tabs".to_string(), "--include-hidden=false".to_string()];
 //! let ParseOutcome::Run(invocation) = parse_with(&args, &Env::default()).unwrap() else {
 //!     panic!("expected a runnable invocation");
@@ -36,8 +36,8 @@ pub fn main_entry(args: Vec<String>, env: Env, out: &mut dyn Write, err: &mut dy
         }
         Ok(ParseOutcome::Run(invocation)) => execute(*invocation, out, err),
         Err(CliError(message)) => {
-            let _ = writeln!(err, "zen-mcp: {message}");
-            let _ = writeln!(err, "Run 'zen-mcp --help' for usage.");
+            let _ = writeln!(err, "zen-cli: {message}");
+            let _ = writeln!(err, "Run 'zen-cli --help' for usage.");
             2
         }
     }
@@ -71,6 +71,6 @@ mod tests {
         assert!(out.is_empty());
         let err = String::from_utf8(err).unwrap();
         assert!(err.contains("unknown command: nope"));
-        assert!(err.contains("Run 'zen-mcp --help' for usage."));
+        assert!(err.contains("Run 'zen-cli --help' for usage."));
     }
 }

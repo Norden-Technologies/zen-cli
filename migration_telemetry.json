@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "project": "zen-mcp",
+  "project": "zen-cli",
   "legacy_lang": "python",
   "source_path": "/home/youn/git/zen-mcp",
-  "workspace": "/home/youn/rust_migrations/zen-mcp",
+  "workspace": "/home/youn/git/zen-cli",
   "created_at": "2026-12-23T02:47:19+00:00",
-  "updated_at": "2026-12-23T21:22:08+00:00",
+  "updated_at": "2026-12-23T23:52:39+00:00",
   "buckets": {
     "discovery": {
       "started_at": null,
@@ -133,7 +133,7 @@
       "scanned_at": "2026-12-23T02:47:19+00:00"
     },
     "after": {
-      "path": "/home/youn/rust_migrations/zen-mcp/src",
+      "path": "/home/youn/git/zen-cli/src",
       "lang": "rust",
       "extensions": [
         ".rs"

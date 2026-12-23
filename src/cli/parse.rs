@@ -15,9 +15,9 @@ use serde_json::{Map, Value};
 /// mutating the process environment.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Env {
-    /// `ZEN_MCP_BROKER` when set.
+    /// `ZEN_CLI_BROKER` when set.
     pub broker: Option<String>,
-    /// `ZEN_MCP_TOKEN` when set.
+    /// `ZEN_CLI_TOKEN` when set.
     pub token: Option<String>,
 }
 
@@ -25,8 +25,8 @@ impl Env {
     /// Capture the current process environment.
     pub fn from_process() -> Self {
         Self {
-            broker: std::env::var("ZEN_MCP_BROKER").ok(),
-            token: std::env::var("ZEN_MCP_TOKEN").ok(),
+            broker: std::env::var("ZEN_CLI_BROKER").ok(),
+            token: std::env::var("ZEN_CLI_TOKEN").ok(),
         }
     }
 }
@@ -503,7 +503,7 @@ mod tests {
         assert!(command
             .help_text()
             .expect("command help")
-            .contains("zen-mcp list-tabs"));
+            .contains("zen-cli list-tabs"));
     }
 
     #[test]

@@ -1,8 +1,8 @@
 [package]
-name = "zen-mcp"
+name = "zen-cli"
 version = "0.1.0"
 edition = "2021"
-description = "Safe Rust port of the zen-mcp stdio MCP server and local HTTP broker for Zen browser automation"
+description = "Safe Rust CLI and local HTTP broker for Zen browser automation (port of zen-mcp)"
 rust-version = "1.85"
 
 [dependencies]
@@ -12,12 +12,12 @@ serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
 proptest = "1"
 
 [[bin]]
-name = "zen-mcp"
-path = "src/bin/zen-mcp.rs"
+name = "zen-cli"
+path = "src/bin/zen-cli.rs"
 
 [[bin]]
-name = "zen-mcp-broker"
-path = "src/bin/zen-mcp-broker.rs"
+name = "zen-cli-broker"
+path = "src/bin/zen-cli-broker.rs"
 
 [profile.release]
 lto = "thin"

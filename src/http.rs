@@ -8,7 +8,7 @@
 //! `std::net::TcpStream` -- no external HTTP crate.
 //!
 //! ```
-//! use zen_mcp::http::{Request, read_request};
+//! use zen_cli::http::{Request, read_request};
 //! let mut input = b"GET /health HTTP/1.1\r\nHost: x\r\n\r\n".as_slice();
 //! let request = read_request(&mut input).unwrap().unwrap();
 //! assert_eq!(request.method, "GET");

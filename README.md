@@ -1,15 +1,18 @@
-# zen-mcp (Rust)
+# zen-cli (Rust)
 
-A safe Rust port of `zen-mcp` (original author: Nasr Rizkallah), a local bridge
-that exposes Zen browser tab and workspace control to MCP clients.
+A safe Rust port of the legacy `zen-mcp` project (original author: Nasr
+Rizkallah), a local bridge that exposes Zen browser tab and workspace control.
+The original Python project exposed its tools over MCP; this port is a plain
+CLI plus the local HTTP broker, and `--json` reproduces the legacy tool result
+text byte for byte.
 
-The original project lives at `/home/youn/git/zen-mcp` and consists of:
+The original Python project consists of:
 
 | Original file | Role | Status in this port |
 | --- | --- | --- |
-| `mcp_server.py` | stdio MCP server, 10 tools, JSON-RPC proxy | ported to the `zen-mcp` CLI (one subcommand per tool) |
-| `broker.py` | local HTTP broker between MCP server and browser | ported to `zen-mcp-broker` (bin) |
-| `zen-bridge.uc.js` | privileged browser-side script | not ported (runs inside Zen) |
+| `mcp_server.py` | stdio MCP server, 10 tools, JSON-RPC proxy | ported to the `zen-cli` CLI (one subcommand per tool) |
+| `broker.py` | local HTTP broker between MCP server and browser | ported to `zen-cli-broker` (bin) |
+| `zen-bridge.uc.js` | privileged browser-side script | kept as-is (runs inside Zen; token/log names updated to zen-cli) |
 | `fx-autoconfig/` | vendored Firefox auto-config loader | not ported (browser-side) |
 
 ## Attribution
@@ -22,20 +25,21 @@ contract are preserved from the original.
 
 ## Binaries
 
-- `zen-mcp` -- command-line client. Every legacy MCP tool is a subcommand
-  (`zen-mcp list-tabs --workspace Work`), `--json` reproduces the legacy tool
+- `zen-cli` -- command-line client. Every legacy MCP tool is a subcommand
+  (`zen-cli list-tabs --workspace Work`), `--json` reproduces the legacy tool
   result text byte for byte, and `--params '<JSON>'` passes a raw argument
   object. Exit codes: 0 success, 1 broker/bridge error, 2 usage error.
-- `zen-mcp-broker` -- local HTTP broker on `127.0.0.1:8765` by default.
+- `zen-cli-broker` -- local HTTP broker on `127.0.0.1:8765` by default.
 
 ## Environment
 
 | Variable | Default | Used by |
 | --- | --- | --- |
-| `ZEN_MCP_BROKER` | `http://127.0.0.1:8765` | MCP server |
-| `ZEN_MCP_TOKEN` | `zen-mcp-local` | both |
-| `ZEN_MCP_HOST` | `127.0.0.1` | broker |
-| `ZEN_MCP_PORT` | `8765` | broker |
+| `ZEN_CLI_BROKER` | `http://127.0.0.1:8765` | CLI |
+| `ZEN_CLI_TOKEN` | `zen-cli-local` | both |
+| `ZEN_CLI_HOST` | `127.0.0.1` | broker |
+| `ZEN_CLI_PORT` | `8765` | broker |
+| `ZEN_CLI_SHUTDOWN_ON_STDIN_EOF` | unset | broker (exit cleanly on stdin EOF when set) |
 
 ## Build and test
 
@@ -51,7 +55,7 @@ nix shell nixpkgs#cargo nixpkgs#rustc -c cargo test --all-targets
 `introspect`, `get-active-workspace`, `list-workspaces`, `list-tabs`,
 `get-workspace-tabs`, `close-duplicate-tabs`, `move-tabs`,
 `activate-workspace`, `open-tab`, `close-tab` -- one subcommand per legacy MCP
-tool, with flags derived from the identical input schemas. `zen-mcp --help`
+tool, with flags derived from the identical input schemas. `zen-cli --help`
 documents every command.
 
 ## Migration artifacts
@@ -61,5 +65,5 @@ documents every command.
 - `artifacts/migration_infographic.html` -- rendered report.
 - `scripts/telemetry.py` -- ledger CLI and infographic renderer.
 - `scripts/baseline_harness.py` -- deterministic legacy baseline/golden harness.
-- `scripts/parity_harness.py` -- A/B differential parity across the MCP and
+- `scripts/parity_harness.py` -- A/B differential parity across the CLI and
   broker surfaces.

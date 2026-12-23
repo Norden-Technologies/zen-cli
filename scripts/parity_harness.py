@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A/B differential parity harness for the zen-mcp migration.
+"""A/B differential parity harness for the zen-cli migration.
 
 Two comparators:
 
@@ -275,7 +275,7 @@ def broker_matrix(port: int) -> dict:
 
 
 def start_broker(command, port):
-    env = dict(os.environ, ZEN_MCP_PORT=str(port), ZEN_MCP_HOST="127.0.0.1", ZEN_MCP_TOKEN=TOKEN)
+    env = dict(os.environ, ZEN_CLI_PORT=str(port), ZEN_CLI_HOST="127.0.0.1", ZEN_CLI_TOKEN=TOKEN)
     proc = subprocess.Popen(command, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     wait_health(port)
     return proc
@@ -314,7 +314,7 @@ def main(argv=None) -> int:
     parser.add_argument("--mode", choices=("cli", "broker", "all"), default="all")
     parser.add_argument("--rust-binary", required=True)
     parser.add_argument("--rust-broker", default=None,
-                        help="path to the zen-mcp-broker binary (defaults to the sibling of --rust-binary)")
+                        help="path to the zen-cli-broker binary (defaults to the sibling of --rust-binary)")
     parser.add_argument("--seeds", default="0,1,2,3")
     parser.add_argument("--out-dir", default="artifacts/parity")
     args = parser.parse_args(argv)
@@ -339,7 +339,7 @@ def main(argv=None) -> int:
 
     if args.mode in ("broker", "all"):
         rust_broker = args.rust_broker or os.path.join(
-            os.path.dirname(args.rust_binary), "zen-mcp-broker"
+            os.path.dirname(args.rust_binary), "zen-cli-broker"
         )
         report = run_broker_parity(rust_broker)
         with open(os.path.join(args.out_dir, "broker-parity.json"), "w", encoding="utf-8") as handle:

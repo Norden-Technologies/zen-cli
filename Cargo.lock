@@ -477,7 +477,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "zen-mcp"
+name = "zen-cli"
 version = "0.1.0"
 dependencies = [
  "proptest",

@@ -12,8 +12,8 @@ pub fn global_options_help() -> String {
     format!(
         "    --json                 Print exactly the legacy tool result text (machine mode)
     --params <JSON>        Raw JSON object of command arguments
-    --broker <URL>         Broker base URL [env: ZEN_MCP_BROKER] (default: {DEFAULT_BROKER})
-    --token <TOKEN>        Shared broker token [env: ZEN_MCP_TOKEN] (default: {DEFAULT_TOKEN})
+    --broker <URL>         Broker base URL [env: ZEN_CLI_BROKER] (default: {DEFAULT_BROKER})
+    --token <TOKEN>        Shared broker token [env: ZEN_CLI_TOKEN] (default: {DEFAULT_TOKEN})
     --timeout <SECONDS>    Broker command timeout (default: 45)
     -h, --help             Show help
 "
@@ -23,10 +23,10 @@ pub fn global_options_help() -> String {
 /// Top-level help: every command with its description.
 pub fn global_help() -> String {
     let mut text = String::from(
-        "zen-mcp - control Zen browser tabs and workspaces through the local zen-mcp broker
+        "zen-cli - control Zen browser tabs and workspaces through the local zen-cli broker
 
 USAGE:
-    zen-mcp [GLOBAL OPTIONS] <COMMAND> [COMMAND OPTIONS]
+    zen-cli [GLOBAL OPTIONS] <COMMAND> [COMMAND OPTIONS]
 
 COMMANDS:
 ",
@@ -40,7 +40,7 @@ COMMANDS:
     }
     text.push_str("\nGLOBAL OPTIONS:\n");
     text.push_str(&global_options_help());
-    text.push_str("\nRun 'zen-mcp <command> --help' for command-specific options.\n");
+    text.push_str("\nRun 'zen-cli <command> --help' for command-specific options.\n");
     text
 }
 
@@ -48,10 +48,10 @@ COMMANDS:
 pub fn command_help(spec: &ToolSpec) -> String {
     let name = kebab_case(spec.name);
     let mut text = format!(
-        "zen-mcp {name} - {}
+        "zen-cli {name} - {}
 
 USAGE:
-    zen-mcp [GLOBAL OPTIONS] {name} [OPTIONS]
+    zen-cli [GLOBAL OPTIONS] {name} [OPTIONS]
 
 OPTIONS:
     --params <JSON>        Raw JSON object of arguments (instead of the flags below)
@@ -125,7 +125,7 @@ mod tests {
             .find(|spec| spec.name == "list_tabs")
             .unwrap();
         let help = command_help(spec);
-        assert!(help.contains("zen-mcp list-tabs"));
+        assert!(help.contains("zen-cli list-tabs"));
         assert!(help
             .contains("--workspace <STRING> - Workspace uuid or name; omit for all workspaces."));
         assert!(help.contains("--include-hidden <BOOLEAN> (default: true)"));
@@ -141,7 +141,7 @@ mod tests {
             input_schema: serde_json::Map::new(),
         };
         let help = command_help(&spec);
-        assert!(help.contains("zen-mcp bare-tool"));
+        assert!(help.contains("zen-cli bare-tool"));
         // Only the generic --params option is documented for this command.
         let command_section = help.split("GLOBAL OPTIONS:").next().unwrap();
         assert_eq!(

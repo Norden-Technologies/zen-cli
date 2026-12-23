@@ -14,7 +14,7 @@ use std::time::Duration;
 /// Default broker base URL, matching the legacy environment default.
 pub const DEFAULT_BROKER: &str = "http://127.0.0.1:8765";
 /// Default shared token, matching the legacy environment default.
-pub const DEFAULT_TOKEN: &str = "zen-mcp-local";
+pub const DEFAULT_TOKEN: &str = "zen-cli-local";
 /// Default per-command timeout handed to the broker, in seconds.
 pub const COMMAND_TIMEOUT_SECS: u64 = 45;
 

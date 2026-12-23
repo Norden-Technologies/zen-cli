@@ -109,7 +109,7 @@ impl BrokerServer {
                     }
                     self.spawn_connection(stream);
                 }
-                Err(err) => eprintln!("zen-mcp-broker: accept error: {err}"),
+                Err(err) => eprintln!("zen-cli-broker: accept error: {err}"),
             }
         }
     }
@@ -194,7 +194,7 @@ fn write_reply(writer: &mut TcpStream, reply: &Reply) -> io::Result<()> {
 #[inline(never)]
 fn report_connection(result: io::Result<()>) {
     if let Err(err) = result {
-        eprintln!("zen-mcp-broker: connection error: {err}");
+        eprintln!("zen-cli-broker: connection error: {err}");
     }
 }
 

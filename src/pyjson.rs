@@ -1,6 +1,6 @@
 //! Byte-exact reimplementation of Python's `json.dumps` output conventions.
 //!
-//! The legacy zen-mcp server emits JSON with `ensure_ascii=True` (the default)
+//! The legacy zen-mcp Python server emits JSON with `ensure_ascii=True` (the default)
 //! and either `separators=(",", ":")` (the JSON-RPC wire form) or `indent=2`
 //! (the human-readable text inside MCP tool results). A Rust port that wants
 //! byte-identical transcripts must reproduce those conventions exactly:
@@ -14,7 +14,7 @@
 //!
 //! ```
 //! use serde_json::json;
-//! use zen_mcp::pyjson::{to_compact, to_pretty};
+//! use zen_cli::pyjson::{to_compact, to_pretty};
 //!
 //! let value = json!({"a": 1, "b": [true, null]});
 //! assert_eq!(to_compact(&value), r#"{"a":1,"b":[true,null]}"#);

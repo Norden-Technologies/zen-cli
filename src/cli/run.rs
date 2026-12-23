@@ -14,7 +14,7 @@ use std::io::Write;
 ///
 /// ```
 /// use serde_json::json;
-/// use zen_mcp::cli::render_tool_value;
+/// use zen_cli::cli::render_tool_value;
 /// assert_eq!(render_tool_value(&json!("plain")), "plain");
 /// assert_eq!(render_tool_value(&json!({"a": 1})), "{\n  \"a\": 1\n}");
 /// ```

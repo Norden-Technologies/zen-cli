@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic baseline/golden harness for the zen-mcp migration.
+"""Deterministic baseline/golden harness for the zen-cli migration.
 
 The legacy stack has three processes: the stdio MCP server, the local HTTP
 broker and the privileged browser bridge (``zen-bridge.uc.js``).  The browser
@@ -37,7 +37,7 @@ import urllib.request
 SOURCE = "/home/youn/git/zen-mcp"
 BROKER = os.path.join(SOURCE, "broker.py")
 MCP_SERVER = os.path.join(SOURCE, "mcp_server.py")
-TOKEN = "zen-mcp-fixture-token"
+TOKEN = "zen-cli-fixture-token"
 
 WORKSPACES = [
     {"uuid": "ws-work", "name": "Work", "icon": "briefcase", "containerTabId": 1},
@@ -406,8 +406,8 @@ def run_session(server_cmd: list[str], seed: int, serial: bool = False) -> dict:
 
     port = free_port()
     broker_url = f"http://127.0.0.1:{port}"
-    env = dict(os.environ, ZEN_MCP_PORT=str(port), ZEN_MCP_TOKEN=TOKEN,
-               ZEN_MCP_HOST="127.0.0.1", ZEN_MCP_BROKER=broker_url,
+    env = dict(os.environ, ZEN_CLI_PORT=str(port), ZEN_CLI_TOKEN=TOKEN,
+               ZEN_CLI_HOST="127.0.0.1", ZEN_CLI_BROKER=broker_url,
                PYTHONUNBUFFERED="1")
     broker = subprocess.Popen([sys.executable, BROKER], env=env,
                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -526,7 +526,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--mode", choices=("capture", "bench"), default="capture")
     parser.add_argument("--server", choices=("python", "rust"), default="python")
-    parser.add_argument("--rust-binary", default=None, help="path to the zen-mcp Rust binary")
+    parser.add_argument("--rust-binary", default=None, help="path to the zen-cli Rust binary")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--iterations", type=int, default=15)
     parser.add_argument("--out", default=None, help="capture output file (.jsonl)")

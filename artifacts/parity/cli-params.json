@@ -1,6 +1,6 @@
 {
   "mode": "cli-params",
-  "rust_binary": "target/release/zen-mcp",
+  "rust_binary": "target/release/zen-cli",
   "seeds": [
     {
       "seed": 0,

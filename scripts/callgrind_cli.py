@@ -2,13 +2,13 @@
 """Profile one CLI invocation with Valgrind/Callgrind.
 
 Starts the Rust broker plus the deterministic mock browser bridge, runs the
-`zen-mcp` binary under Callgrind for a single command, stops everything and
+`zen-cli` binary under Callgrind for a single command, stops everything and
 prints the annotated hot spots. `perf` is unavailable on this host (it is
 blocked by `perf_event_paranoid=2`), so Callgrind instruction counts are the
 measurement of record.
 
 Usage:
-    uv run scripts/callgrind_cli.py --binary target/release/zen-mcp \
+    uv run scripts/callgrind_cli.py --binary target/release/zen-cli \
         --command introspect --out /tmp/opencode/callgrind.before
 """
 
@@ -26,8 +26,8 @@ import baseline_harness as bh  # noqa: E402
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--binary", default="target/release/zen-mcp")
-    parser.add_argument("--broker-binary", default="target/release/zen-mcp-broker")
+    parser.add_argument("--binary", default="target/release/zen-cli")
+    parser.add_argument("--broker-binary", default="target/release/zen-cli-broker")
     parser.add_argument("--command", default="introspect")
     parser.add_argument("--params", default=None, help="arguments as a raw JSON object")
     parser.add_argument("--out", default="/tmp/opencode/callgrind.out")
@@ -41,8 +41,8 @@ def main(argv=None) -> int:
 
     port = bh.free_port()
     url = f"http://127.0.0.1:{port}"
-    env = dict(os.environ, ZEN_MCP_PORT=str(port), ZEN_MCP_HOST="127.0.0.1",
-               ZEN_MCP_TOKEN=bh.TOKEN, ZEN_MCP_SHUTDOWN_ON_STDIN_EOF="1")
+    env = dict(os.environ, ZEN_CLI_PORT=str(port), ZEN_CLI_HOST="127.0.0.1",
+               ZEN_CLI_TOKEN=bh.TOKEN, ZEN_CLI_SHUTDOWN_ON_STDIN_EOF="1")
     broker = subprocess.Popen([args.broker_binary], env=env, stdin=subprocess.PIPE,
                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     bridge = None

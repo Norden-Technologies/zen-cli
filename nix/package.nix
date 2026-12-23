@@ -3,20 +3,20 @@
   rustPlatform,
 }:
 rustPlatform.buildRustPackage {
-  pname = "zen-mcp";
+  pname = "zen-cli";
   version = "0.1.0";
 
   src = ../.;
 
   cargoLock.lockFile = ../Cargo.lock;
 
-  cargoBuildFlags = ["--bin" "zen-mcp" "--bin" "zen-mcp-broker"];
+  cargoBuildFlags = ["--bin" "zen-cli" "--bin" "zen-cli-broker"];
 
   doCheck = false;
 
   meta = {
-    description = "Zen browser bridge CLI and broker (safe Rust port of zen-mcp)";
-    mainProgram = "zen-mcp";
+    description = "Zen browser CLI and broker (safe Rust port of zen-mcp)";
+    mainProgram = "zen-cli";
     platforms = lib.platforms.linux;
   };
 }

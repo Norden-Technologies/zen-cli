@@ -1,5 +1,5 @@
 {
-  description = "Zen browser bridge CLI and broker (safe Rust port of zen-mcp)";
+  description = "Zen browser CLI and broker (safe Rust port of zen-mcp)";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -16,14 +16,15 @@
       pkgs = nixpkgs.legacyPackages.${system};
     in {
       default = pkgs.callPackage ./nix/package.nix {};
-      zen-mcp = self.packages.${system}.default;
+      zen-cli = self.packages.${system}.default;
+      zen-cli-broker = self.packages.${system}.default;
       broker = self.packages.${system}.default;
     });
 
     apps = forEachSystem (system: {
       default = {
         type = "app";
-        program = "${self.packages.${system}.default}/bin/zen-mcp";
+        program = "${self.packages.${system}.default}/bin/zen-cli";
       };
     });
   };

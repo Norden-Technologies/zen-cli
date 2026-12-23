@@ -1,8 +1,9 @@
-//! zen-mcp: safe Rust port of the zen-mcp CLI and HTTP broker.
+//! zen-cli: safe Rust command-line client and HTTP broker for Zen browser
+//! automation, ported from the legacy zen-mcp project.
 //!
-//! The crate exposes a command-line client (`zen-mcp`) that proxies
+//! The crate exposes a command-line client (`zen-cli`) that proxies
 //! tab/workspace commands to a local HTTP broker, and the broker itself
-//! (`zen-mcp-broker`) that relays commands to the privileged Zen browser
+//! (`zen-cli-broker`) that relays commands to the privileged Zen browser
 //! bridge script.
 //!
 //! The CLI is the successor of the legacy stdio MCP server: every MCP tool is

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Migration telemetry ledger for the zen-mcp Python -> Rust migration.
+"""Migration telemetry ledger for the zen-cli Python -> Rust migration.
 
 This is a local re-implementation of the telemetry CLI described by the
 ``migrate-to-rust`` skill (the skill bundle in this installation only ships
@@ -12,7 +12,7 @@ report.
 Usage
 -----
     python3 scripts/telemetry.py init --telemetry migration_telemetry.json \
-        --project-name zen-mcp --legacy-lang python
+        --project-name zen-cli --legacy-lang python
     python3 scripts/telemetry.py start-bucket --bucket discovery
     python3 scripts/telemetry.py scan-codebase --phase before --path /path/to/src
     python3 scripts/telemetry.py log-benchmark --stage legacy_baseline \

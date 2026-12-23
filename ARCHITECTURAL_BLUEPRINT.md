@@ -1,11 +1,11 @@
-# Architectural Blueprint: zen-mcp (Python -> Safe Rust)
+# Architectural Blueprint: zen-cli (Python -> Safe Rust)
 
-Project: `zen-mcp` · Source: `/home/youn/git/zen-mcp` (read-only) ·
-Target: `/home/youn/rust_migrations/zen-mcp` · Date: 2026-12-22
+Project: `zen-cli` · Source: `/home/youn/git/zen-mcp` (read-only, legacy upstream) ·
+Target: `/home/youn/git/zen-cli` · Date: 2026-12-22
 
 ## 1. Executive Summary & Migration Scope
 
-`zen-mcp` is a three-party bridge that exposes Zen browser tab/workspace control over
+The legacy `zen-mcp` is a three-party bridge that exposes Zen browser tab/workspace control over
 the Model Context Protocol (MCP):
 
 ```
@@ -94,7 +94,7 @@ All 15 findings are recorded in `migration_telemetry.json` (`opportunities`). Su
 
 ## 4. Target Rust Architecture
 
-Single crate `zen-mcp`, two binaries, `#![forbid(unsafe_code)]`.
+Single crate `zen-cli`, two binaries, `#![forbid(unsafe_code)]`.
 
 ```
 src/
@@ -104,15 +104,15 @@ src/
   broker_client.rs  HTTP POST /command client -> (ok, Value) exactly like call_broker
   http.rs           minimal HTTP/1.1 wire types: request parsing, response writing
   mcp/
-    mod.rs          ZenMcp server type + shared state
+    mod.rs          ZenCli server type + shared state
     handler.rs      rmcp ServerHandler: get_info, list_tools, call_tool
   broker/
     mod.rs          BrokerState: Mutex<State> + Condvar, typed CommandState
     server.rs       TcpListener accept loop, thread per connection, routing
     handlers.rs     /health, /poll, /command, /result implementations
   bin/
-    zen-mcp.rs        tokio main -> rmcp serve over stdio
-    zen-mcp-broker.rs main -> broker TCP loop
+    zen-cli.rs        CLI main -> broker client
+    zen-cli-broker.rs main -> broker TCP loop
 ```
 
 Dependencies (deliberately few): `rmcp` (official MCP SDK, server + stdio transport),

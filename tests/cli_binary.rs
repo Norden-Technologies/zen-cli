@@ -1,4 +1,4 @@
-//! End-to-end tests of the `zen-mcp` CLI binary.
+//! End-to-end tests of the `zen-cli` CLI binary.
 //!
 //! Each test spawns the real binary against a one-connection mock broker on
 //! localhost and checks stdout/stderr bytes and exit codes. No Zen browser and
@@ -60,16 +60,16 @@ fn mock_broker_echo() -> String {
 }
 
 fn run(args: &[&str], broker: Option<&str>) -> Output {
-    let mut command = Command::new(env!("CARGO_BIN_EXE_zen-mcp"));
+    let mut command = Command::new(env!("CARGO_BIN_EXE_zen-cli"));
     command.args(args);
     match broker {
         Some(url) => {
-            command.env("ZEN_MCP_BROKER", url);
+            command.env("ZEN_CLI_BROKER", url);
         }
         None => {
             command
-                .env_remove("ZEN_MCP_BROKER")
-                .env_remove("ZEN_MCP_TOKEN");
+                .env_remove("ZEN_CLI_BROKER")
+                .env_remove("ZEN_CLI_TOKEN");
         }
     }
     command.output().unwrap()
@@ -208,7 +208,7 @@ fn usage_errors_exit_2() {
     ] {
         let output = run(&args, None);
         assert_eq!(output.status.code(), Some(2), "{args:?}");
-        assert!(stderr(&output).contains("zen-mcp:"), "{args:?}");
+        assert!(stderr(&output).contains("zen-cli:"), "{args:?}");
         assert!(stdout(&output).is_empty(), "{args:?}");
     }
 }
@@ -218,11 +218,11 @@ fn environment_token_is_accepted() {
     // The mock broker does not inspect the token, but the CLI must start with
     // both env vars present and produce a result.
     let broker = mock_broker(200, r#"{"ok":true,"result":"ok-from-env"}"#);
-    let mut command = Command::new(env!("CARGO_BIN_EXE_zen-mcp"));
+    let mut command = Command::new(env!("CARGO_BIN_EXE_zen-cli"));
     command
         .args(["--json", "introspect"])
-        .env("ZEN_MCP_BROKER", &broker)
-        .env("ZEN_MCP_TOKEN", "env-token");
+        .env("ZEN_CLI_BROKER", &broker)
+        .env("ZEN_CLI_TOKEN", "env-token");
     let output = command.output().unwrap();
     assert_eq!(output.status.code(), Some(0));
     assert_eq!(stdout(&output), "ok-from-env\n");

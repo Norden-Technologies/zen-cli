@@ -1,4 +1,4 @@
-//! End-to-end test of the `zen-mcp-broker` binary over real sockets.
+//! End-to-end test of the `zen-cli-broker` binary over real sockets.
 //!
 //! Spawns the actual binary, drives the same HTTP contract the MCP server and
 //! the browser bridge use, and checks a full command round trip. Everything is
@@ -27,11 +27,11 @@ impl Drop for BrokerGuard {
 }
 
 fn spawn_broker(port: u16) -> BrokerGuard {
-    let child = Command::new(env!("CARGO_BIN_EXE_zen-mcp-broker"))
-        .env("ZEN_MCP_HOST", "127.0.0.1")
-        .env("ZEN_MCP_PORT", port.to_string())
-        .env("ZEN_MCP_TOKEN", TOKEN)
-        .env("ZEN_MCP_SHUTDOWN_ON_STDIN_EOF", "1")
+    let child = Command::new(env!("CARGO_BIN_EXE_zen-cli-broker"))
+        .env("ZEN_CLI_HOST", "127.0.0.1")
+        .env("ZEN_CLI_PORT", port.to_string())
+        .env("ZEN_CLI_TOKEN", TOKEN)
+        .env("ZEN_CLI_SHUTDOWN_ON_STDIN_EOF", "1")
         .stdin(Stdio::piped())
         .stdout(Stdio::null())
         .stderr(Stdio::null())
@@ -91,15 +91,15 @@ fn http(
 
 #[test]
 fn broker_rejects_an_invalid_port() {
-    let output = Command::new(env!("CARGO_BIN_EXE_zen-mcp-broker"))
-        .env("ZEN_MCP_PORT", "not-a-port")
+    let output = Command::new(env!("CARGO_BIN_EXE_zen-cli-broker"))
+        .env("ZEN_CLI_PORT", "not-a-port")
         .stdin(Stdio::null())
         .output()
         .unwrap();
     assert_eq!(output.status.code(), Some(2));
     let stderr = String::from_utf8(output.stderr).unwrap();
     assert!(
-        stderr.contains("invalid ZEN_MCP_PORT: not-a-port"),
+        stderr.contains("invalid ZEN_CLI_PORT: not-a-port"),
         "{stderr}"
     );
 }

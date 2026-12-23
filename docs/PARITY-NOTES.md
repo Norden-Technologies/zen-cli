@@ -26,16 +26,16 @@ everything else `json.dumps(indent=2)`, `ensure_ascii=True`).
 
 | Legacy MCP | CLI |
 | --- | --- |
-| `introspect` | `zen-mcp introspect` |
-| `get_active_workspace` | `zen-mcp get-active-workspace` |
-| `list_workspaces` | `zen-mcp list-workspaces` |
-| `list_tabs` | `zen-mcp list-tabs [--workspace W] [--include-hidden[=BOOL]] [--include-essentials[=BOOL]]` |
-| `get_workspace_tabs` | `zen-mcp get-workspace-tabs --workspace W` |
-| `close_duplicate_tabs` | `zen-mcp close-duplicate-tabs [--dry-run[=BOOL]] [--workspace W] ...` |
-| `move_tabs` | `zen-mcp move-tabs --tab-ids A,B --workspace W` |
-| `activate_workspace` | `zen-mcp activate-workspace --workspace W` |
-| `open_tab` | `zen-mcp open-tab --url URL [--workspace W] [--container-id N] [--in-background[=BOOL]]` |
-| `close_tab` | `zen-mcp close-tab --tab-id ID` |
+| `introspect` | `zen-cli introspect` |
+| `get_active_workspace` | `zen-cli get-active-workspace` |
+| `list_workspaces` | `zen-cli list-workspaces` |
+| `list_tabs` | `zen-cli list-tabs [--workspace W] [--include-hidden[=BOOL]] [--include-essentials[=BOOL]]` |
+| `get_workspace_tabs` | `zen-cli get-workspace-tabs --workspace W` |
+| `close_duplicate_tabs` | `zen-cli close-duplicate-tabs [--dry-run[=BOOL]] [--workspace W] ...` |
+| `move_tabs` | `zen-cli move-tabs --tab-ids A,B --workspace W` |
+| `activate_workspace` | `zen-cli activate-workspace --workspace W` |
+| `open_tab` | `zen-cli open-tab --url URL [--workspace W] [--container-id N] [--in-background[=BOOL]]` |
+| `close_tab` | `zen-cli close-tab --tab-id ID` |
 
 Every subcommand also accepts `--params '<JSON object>'` to pass the raw
 argument object instead of typed flags. Exit codes: `0` success, `1`

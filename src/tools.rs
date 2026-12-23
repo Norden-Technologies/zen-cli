@@ -10,7 +10,7 @@
 //! catalog.
 //!
 //! ```
-//! use zen_mcp::tools::{find_by_cli_name, tool_specs};
+//! use zen_cli::tools::{find_by_cli_name, tool_specs};
 //! assert_eq!(tool_specs().len(), 10);
 //! assert_eq!(find_by_cli_name("list-tabs").unwrap().name, "list_tabs");
 //! ```

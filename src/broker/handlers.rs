@@ -16,7 +16,7 @@ pub const HOST_DEFAULT: &str = "127.0.0.1";
 /// Default bind port.
 pub const PORT_DEFAULT: u16 = 8765;
 /// Default shared token.
-pub const TOKEN_DEFAULT: &str = "zen-mcp-local";
+pub const TOKEN_DEFAULT: &str = "zen-cli-local";
 /// Message returned when the bridge never answers.
 pub const TIMEOUT_MESSAGE: &str =
     "timed out waiting for the browser bridge (is Zen running with the zen-bridge script loaded?)";
@@ -33,15 +33,15 @@ pub struct BrokerConfig {
 }
 
 impl BrokerConfig {
-    /// Read `ZEN_MCP_HOST`, `ZEN_MCP_PORT` and `ZEN_MCP_TOKEN` with legacy
+    /// Read `ZEN_CLI_HOST`, `ZEN_CLI_PORT` and `ZEN_CLI_TOKEN` with legacy
     /// defaults. Returns an error for an invalid port.
     pub fn from_env() -> Result<Self, String> {
-        let host = std::env::var("ZEN_MCP_HOST").unwrap_or_else(|_| HOST_DEFAULT.to_string());
-        let port_text = std::env::var("ZEN_MCP_PORT").unwrap_or_else(|_| PORT_DEFAULT.to_string());
+        let host = std::env::var("ZEN_CLI_HOST").unwrap_or_else(|_| HOST_DEFAULT.to_string());
+        let port_text = std::env::var("ZEN_CLI_PORT").unwrap_or_else(|_| PORT_DEFAULT.to_string());
         let port = port_text
             .parse::<u16>()
-            .map_err(|_| format!("invalid ZEN_MCP_PORT: {port_text}"))?;
-        let token = std::env::var("ZEN_MCP_TOKEN").unwrap_or_else(|_| TOKEN_DEFAULT.to_string());
+            .map_err(|_| format!("invalid ZEN_CLI_PORT: {port_text}"))?;
+        let token = std::env::var("ZEN_CLI_TOKEN").unwrap_or_else(|_| TOKEN_DEFAULT.to_string());
         Ok(Self { host, port, token })
     }
 }
