@@ -1,69 +1,55 @@
-# zen-cli (Rust)
+# zen-cli
 
-A safe Rust port of the legacy `zen-mcp` project (original author: Nasr
-Rizkallah), a local bridge that exposes Zen browser tab and workspace control.
-The original Python project exposed its tools over MCP; this port is a plain
-CLI plus the local HTTP broker, and `--json` reproduces the legacy tool result
-text byte for byte.
+A small utility in NordenOS for managing Zen Browser sessions and workspaces agentically.
 
-The original Python project consists of:
+`zen-cli` lets agents and scripts inspect workspaces, list and move tabs, switch
+active workspaces, open or close tabs, and clean up duplicate tabs in Zen
+Browser. It pairs with a lightweight loopback broker (`zen-cli-broker`) that
+relays commands to the privileged browser-side bridge (`zen-bridge.uc.js`).
 
-| Original file | Role | Status in this port |
-| --- | --- | --- |
-| `mcp_server.py` | stdio MCP server, 10 tools, JSON-RPC proxy | ported to the `zen-cli` CLI (one subcommand per tool) |
-| `broker.py` | local HTTP broker between MCP server and browser | ported to `zen-cli-broker` (bin) |
-| `zen-bridge.uc.js` | privileged browser-side script | kept as-is (runs inside Zen; token/log names updated to zen-cli) |
-| `fx-autoconfig/` | vendored Firefox auto-config loader | not ported (browser-side) |
+## Components
 
-## Attribution
+- `zen-cli` — command-line client.
+- `zen-cli-broker` — local HTTP broker on `127.0.0.1:8765` by default.
+- `zen-bridge.uc.js` and `fx-autoconfig/` — browser-side bridge loaded by Zen.
 
-This port is derived from the original zen-mcp project by its authors. The
-source repository did not contain a license file at the time of migration, so
-this port does not assert a license for the derived work; the original
-project's terms apply. Tool names, descriptions, schemas and the broker HTTP
-contract are preserved from the original.
+## Usage
 
-## Binaries
+Start the broker, then run a command:
 
-- `zen-cli` -- command-line client. Every legacy MCP tool is a subcommand
-  (`zen-cli list-tabs --workspace Work`), `--json` reproduces the legacy tool
-  result text byte for byte, and `--params '<JSON>'` passes a raw argument
-  object. Exit codes: 0 success, 1 broker/bridge error, 2 usage error.
-- `zen-cli-broker` -- local HTTP broker on `127.0.0.1:8765` by default.
+```bash
+zen-cli-broker
+zen-cli --help
+zen-cli introspect
+zen-cli list-workspaces
+zen-cli list-tabs --workspace Work
+zen-cli activate-workspace --workspace Work
+zen-cli open-tab --url https://example.com --workspace Work
+```
 
-## Environment
+Every command supports `--json` for machine-readable output and
+`--params '<JSON>'` for raw argument objects. Exit codes are `0` success, `1`
+broker/bridge error, and `2` usage error.
+
+## Configuration
 
 | Variable | Default | Used by |
 | --- | --- | --- |
 | `ZEN_CLI_BROKER` | `http://127.0.0.1:8765` | CLI |
-| `ZEN_CLI_TOKEN` | `zen-cli-local` | both |
+| `ZEN_CLI_TOKEN` | `zen-cli-local` | CLI and broker |
 | `ZEN_CLI_HOST` | `127.0.0.1` | broker |
 | `ZEN_CLI_PORT` | `8765` | broker |
-| `ZEN_CLI_SHUTDOWN_ON_STDIN_EOF` | unset | broker (exit cleanly on stdin EOF when set) |
 
-## Build and test
-
-The toolchain on this machine is provided by Nix:
+## Building
 
 ```bash
-nix shell nixpkgs#cargo nixpkgs#rustc -c cargo build --release
-nix shell nixpkgs#cargo nixpkgs#rustc -c cargo test --all-targets
+nix build
+./result/bin/zen-cli --help
 ```
 
-## CLI surface
+Or with Cargo:
 
-`introspect`, `get-active-workspace`, `list-workspaces`, `list-tabs`,
-`get-workspace-tabs`, `close-duplicate-tabs`, `move-tabs`,
-`activate-workspace`, `open-tab`, `close-tab` -- one subcommand per legacy MCP
-tool, with flags derived from the identical input schemas. `zen-cli --help`
-documents every command.
-
-## Migration artifacts
-
-- `ARCHITECTURAL_BLUEPRINT.md` -- audit, findings and target architecture.
-- `migration_telemetry.json` -- machine-readable migration ledger.
-- `artifacts/migration_infographic.html` -- rendered report.
-- `scripts/telemetry.py` -- ledger CLI and infographic renderer.
-- `scripts/baseline_harness.py` -- deterministic legacy baseline/golden harness.
-- `scripts/parity_harness.py` -- A/B differential parity across the CLI and
-  broker surfaces.
+```bash
+cargo build --release
+cargo test --all-targets
+```
